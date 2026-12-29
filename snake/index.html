@@ -5,62 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#e8553b">
+<meta name="theme-color" content="#cf5f4a">
 <title>Snake</title>
-<meta name="claude:search" content="A classic Snake arcade game built for iPhone. Steer a growing snake around a pixel LCD screen to eat apples, using swipes, an on-screen D-pad or arrow keys, without hitting walls or your own tail. Styled as a coral handheld console with an olive green LCD display, score and best score. Includes a classic walls mode and a wrap-around mode where the snake passes through the edges.">
+<meta name="claude:search" content="A Rajasthan-themed take on the classic Snake arcade game, built for iPhone. Guide a hooded cobra across Thar desert sand to eat marigolds and laddoos, using swipes, an on-screen D-pad or arrow keys, with snake-charmer flute sounds. Styled in Jaipur pink sandstone with bandhani dots and a Jodhpur-blue jharokha arch around the screen. Includes a walls mode and a wrap-around mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--shell:#e8553b;--shell2:#c8402a;--lcd:#c4d48a;--px:#25330f;--ghost:#b4c47c;--btn:#2a2320;--ink:#fff6ee}
-:root[data-theme=dark]{--shell:#b8402b;--shell2:#93301f}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--shell:#b8402b;--shell2:#93301f}}
+:root{color-scheme:light;--pink:#cf5f4a;--pink2:#b44a37;--blue:#1d3f8f;--blue2:#142d68;--saffron:#f4a417;--sand:#f1d39c;--dune:#e2bb78;--ink:#fff7ec;--maroon:#8e1b2e}
+:root[data-theme=dark]{--pink:#6e2a2a;--pink2:#521e1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pink:#6e2a2a;--pink2:#521e1e}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--shell);color:var(--ink);font-family:Silkscreen,ui-monospace,monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+body{margin:0;color:var(--ink);font-family:"Baloo 2",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+ background:radial-gradient(circle,#fff3 1.6px,transparent 2.2px) 0 0/16px 16px,radial-gradient(circle,#0000001a 1.6px,transparent 2.2px) 8px 8px/16px 16px,var(--pink);
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-main{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:14px 16px 18px}
-header{display:flex;align-items:baseline;justify-content:space-between}
-h1{margin:0;font-size:36px;line-height:1.05;font-weight:700;letter-spacing:1px}
-.scores{display:flex;gap:16px;font-size:14px;text-align:right}
-.scores b{display:block;font-size:22px;line-height:1}
-.bezel{background:var(--btn);border-radius:14px 14px 40px 14px;padding:14px;box-shadow:inset 0 -4px 0 #0005}
-.bezel small{display:flex;justify-content:space-between;font-size:11px;color:#c9b9ad;margin-bottom:8px}
-.led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px;box-shadow:0 0 8px #ff3b30}
-.screen{position:relative;aspect-ratio:1;background:var(--lcd);border-radius:4px;overflow:hidden}
+main{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:22px;padding:12px 16px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font:400 40px/1.05 "Yatra One",serif;color:var(--ink);text-shadow:0 3px 0 var(--pink2)}
+h1 small{display:block;font:500 14px/1.2 "Baloo 2",sans-serif;text-shadow:none;opacity:.9}
+.scores{display:flex;gap:10px}
+.scores div{background:var(--blue);border:2px solid var(--saffron);border-radius:22px 22px 8px 8px;padding:4px 12px 2px;text-align:center;font-size:13px;line-height:1.1}
+.scores b{display:block;font:400 24px/1.1 "Yatra One",serif;color:var(--saffron)}
+.bezel{position:relative;background:var(--blue);border:4px solid var(--saffron);border-radius:50% 50% 18px 18px/64px 64px 18px 18px;padding:12px 14px 14px;
+ box-shadow:0 0 0 4px var(--blue2),0 8px 0 4px #0003}
+.bezel::before{content:'';position:absolute;left:50%;top:-22px;width:30px;height:24px;margin-left:-15px;background:var(--saffron);border-radius:50% 50% 4px 4px/80% 80% 4px 4px}
+.bezel small{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin:4px 18px 8px;color:#dfe6ff}
+.mirror{display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bcd 60%,#789);margin:0 3px;box-shadow:0 0 0 2px var(--saffron)}
+.screen{position:relative;aspect-ratio:1;background:var(--sand);border-radius:6px;overflow:hidden}
 canvas{display:block;width:100%;height:100%}
-.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--px);text-align:center;padding:16px;background:#c4d48ad9}
+.screen::after{content:'';position:absolute;inset:0;border:5px solid #a2512b;border-radius:6px;pointer-events:none}
+.screen.wrap::after{border-style:dashed;opacity:.5}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--blue2);text-align:center;padding:20px;background:#f1d39ce0}
 .msg[hidden]{display:none}
-.msg h2{margin:0;font-size:30px;line-height:1.05}
-.msg p{margin:0;font-size:14px;white-space:pre-line}
+.msg h2{margin:0;font:400 36px/1.05 "Yatra One",serif;color:var(--maroon)}
+.msg p{margin:0;font-size:16px;font-weight:500;line-height:1.35;white-space:pre-line}
 .pad{flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:170px}
-.dpad{display:grid;grid-template:repeat(3,58px)/repeat(3,58px);flex:none}
-.dpad button{background:var(--btn);border:0;color:#7d6f66;font:inherit;font-size:20px;box-shadow:0 5px 0 #0006}
-.dpad button:active,.dpad button.on{transform:translateY(3px);box-shadow:0 2px 0 #0006;color:var(--ink)}
-.u{grid-area:1/2;border-radius:10px 10px 0 0}.l{grid-area:2/1;border-radius:10px 0 0 10px}.r{grid-area:2/3;border-radius:0 10px 10px 0}.d{grid-area:3/2;border-radius:0 0 10px 10px}
-.c{grid-area:2/2;background:var(--btn)}
+.dpad{display:grid;grid-template:repeat(3,58px)/repeat(3,58px);flex:none;filter:drop-shadow(0 5px 0 #0004)}
+.dpad button{background:var(--blue);border:0;color:var(--saffron);font:inherit;font-size:20px}
+.dpad button:active,.dpad button.on{background:var(--blue2);transform:translateY(2px)}
+.u{grid-area:1/2;border-radius:29px 29px 0 0}.l{grid-area:2/1;border-radius:29px 0 0 29px}.r{grid-area:2/3;border-radius:0 29px 29px 0}.d{grid-area:3/2;border-radius:0 0 29px 29px}
+.c{grid-area:2/2;background:var(--blue);display:grid;place-items:center}
+.c::after{content:'';width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#bcd 60%,#789);box-shadow:0 0 0 3px var(--saffron)}
 .ab{display:grid;grid-template-columns:auto auto;justify-items:center;gap:14px 12px}.ab .round:not(.alt){grid-column:1/3}
-.screen::after{content:'';position:absolute;inset:0;border:4px solid var(--px);border-radius:4px;pointer-events:none}
-.screen.wrap::after{border-style:dashed;opacity:.45}
-.round{width:72px;height:72px;border-radius:50%;border:0;background:#8b1d3f;color:var(--ink);font:inherit;font-size:13px;box-shadow:0 5px 0 #0006}
-.round.alt{width:58px;height:58px;background:var(--btn);font-size:11px}
-.round:active{transform:translateY(3px);box-shadow:0 2px 0 #0006}
+.round{width:76px;height:76px;border-radius:50%;border:4px solid var(--saffron);background:var(--maroon);color:var(--ink);font:700 15px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 #0005}
+.round.alt{width:60px;height:60px;border-width:3px;background:var(--blue);font-size:12px;line-height:1.05}
+.round:active{transform:translateY(3px);box-shadow:0 2px 0 #0005}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.hint{font-size:11px;text-align:center;opacity:.8;margin:0}
-@media(max-height:700px){h1{font-size:28px}.dpad{grid-template:repeat(3,50px)/repeat(3,50px)}.pad{min-height:150px}.round{width:62px;height:62px}main{gap:10px}}
+.hint{font-size:13px;text-align:center;opacity:.9;margin:0;line-height:1.3}
+@media(max-height:700px){h1{font-size:32px}.dpad{grid-template:repeat(3,50px)/repeat(3,50px)}.pad{min-height:150px}.round{width:64px;height:64px}.round.alt{width:54px;height:54px}main{gap:8px}.hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
  <header>
-  <h1>Snake</h1>
+  <h1>Saanp<small>साँप · Rajasthan</small></h1>
   <div class="scores"><div>Score<b id="score">0</b></div><div>Best<b id="best">0</b></div></div>
  </header>
  <div class="bezel">
-  <small><span><span class="led"></span>Power</span><span><span id="mlabel">Walls</span> · <span id="lvl">Speed 1</span></span></small>
+  <small><span><span class="mirror"></span><span class="mirror"></span> Thar desert</span><span><span id="mlabel">Walls</span> · <span id="lvl">Speed 1</span></span></small>
   <div class="screen" id="screen">
    <canvas id="cv"></canvas>
-   <div class="msg" id="msg"><h2 id="mt">Snake</h2><p id="mp">Swipe or tap the pad to start</p></div>
+   <div class="msg" id="msg"><h2 id="mt">Khamma ghani!</h2><p id="mp">Guide the cobra to marigolds and laddoos.
+Swipe or tap the pad to start.</p></div>
   </div>
  </div>
  <div class="pad">
@@ -77,26 +84,33 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
    <button class="round alt" id="snd">Sound on</button>
   </div>
  </div>
- <p class="hint">Swipe anywhere · arrow keys / WASD · space to pause · M to switch walls / wrap</p>
+ <p class="hint">Swipe anywhere · arrow keys / WASD · space to pause · M for walls / wrap</p>
 </main>
 <script>
 {
 const N=18,cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-let snake,dir,queue,food,score,state='ready',tick,timer,size,sound=true,ac,best=0,eatAnim=0,wrap=false;
+const C={sand:'#f1d39c',dune:'#e2bb78',blue:'#1d3f8f',blue2:'#142d68',saffron:'#f4a417',maroon:'#8e1b2e',marigold:'#f28a0c',petal:'#ffb627',laddoo:'#e8901f',red:'#d7263d',cream:'#fff7ec'};
+let snake,dir,queue,food,score,state='ready',tick,timer,size,sound=true,ac,best=0,eatAnim=0,wrap=false,frame=0;
 const bestKey=()=>wrap?'snake-best-wrap':'snake-best';
 function loadBest(){best=0;try{best=+localStorage.getItem(bestKey())||0}catch(e){}$('best').textContent=best}
 function showMode(){$('mode').textContent=wrap?'Wrap':'Walls';$('mlabel').textContent=wrap?'Wrap':'Walls';$('screen').classList.toggle('wrap',wrap)}
 try{sound=localStorage.getItem('snake-sound')!=='off';wrap=localStorage.getItem('snake-mode')==='wrap'}catch(e){}
 loadBest();showMode();$('snd').textContent=sound?'Sound on':'Sound off';
 
-function beep(f,d,type='square'){
+// pungi-style flute: triangle tone with a little vibrato
+const SA=392,SCALE=[1,16/15,5/4,4/3,3/2,8/5,15/8,2]; // Bhairav-like scale
+function note(i,d,when=0,vol=.09){
  if(!sound)return;
  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
-  g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
-  o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}
+  const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain(),v=ac.createOscillator(),vg=ac.createGain();
+  const f=SA*SCALE[((i%8)+8)%8]*(i>=8?2:i<0?.5:1);
+  o.type='triangle';o.frequency.value=f;v.frequency.value=6;vg.gain.value=f*.012;
+  v.connect(vg).connect(o.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);v.start(t);o.stop(t+d);v.stop(t+d)}catch(e){}
 }
+const tune=(seq,gap)=>seq.forEach((n,k)=>note(n,gap*1.6,k*gap));
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 function resize(){
@@ -111,28 +125,28 @@ function reset(){
 }
 function placeFood(){
  const free=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!snake.some(s=>s[0]==x&&s[1]==y))free.push([x,y]);
- food=free[Math.floor(Math.random()*free.length)];
+ const p=free[Math.floor(Math.random()*free.length)];
+ food={x:p[0],y:p[1],kind:Math.random()<.5?'marigold':'laddoo'};
 }
 function start(){
  if(state==='running')return;
  if(state!=='paused')reset();
  state='running';$('msg').hidden=true;$('go').textContent='Pause';
- beep(660,.08);loop();
+ tune([0,2,4,5,4],.09);loop();
 }
 function pause(){
  if(state!=='running')return;
- state='paused';clearTimeout(timer);show('Paused','Tap Resume or swipe to continue');$('go').textContent='Resume';
+ state='paused';clearTimeout(timer);show('Ruko!','Paused. Tap Resume or swipe to continue.');$('go').textContent='Resume';
 }
 function show(t,p){$('mt').textContent=t;$('mp').textContent=p;$('msg').hidden=false}
 function over(){
- state='over';clearTimeout(timer);buzz([60,40,120]);beep(140,.4,'sawtooth');
+ state='over';clearTimeout(timer);buzz([60,40,120]);tune([5,4,2,1,0],.12);
  if(score>best){best=score;$('best').textContent=best;try{localStorage.setItem(bestKey(),best)}catch(e){}}
- show('Game over','Score '+score+(score&&score===best?' · new best!':'')+'\nSwipe or tap Start to play again');
+ show('Arre re!','Game over · score '+score+(score&&score===best?' · new best!':'')+'\nSwipe or tap Start to play again.');
  $('go').textContent='Start';
 }
 function turn(d){
- if(state==='ready'||state==='over'){start()}
- else if(state==='paused'){start()}
+ if(state!=='running')start();
  const last=queue.length?queue[queue.length-1]:dir,[a,b]=DIRS[last],[c,e]=DIRS[d];
  if(d===last||(a===-c&&b===-e))return;
  if(queue.length<3)queue.push(d);
@@ -141,61 +155,88 @@ function step(){
  if(queue.length)dir=queue.shift();
  const [dx,dy]=DIRS[dir],h=snake[0];let nx=h[0]+dx,ny=h[1]+dy;
  if(wrap){nx=(nx+N)%N;ny=(ny+N)%N}
- const eating=food&&nx===food[0]&&ny===food[1];
+ const eating=food&&nx===food.x&&ny===food.y;
  const body=eating?snake:snake.slice(0,-1);
  if(nx<0||ny<0||nx>=N||ny>=N||body.some(s=>s[0]===nx&&s[1]===ny)){draw(true);return over()}
- snake.unshift([nx,ny]);
+ snake.unshift([nx,ny]);frame++;
  if(eating){
-  score++;$('score').textContent=score;beep(880,.06);buzz(15);eatAnim=4;
+  score++;$('score').textContent=score;note(4+(score%4),.12);note(7,.14,.07);buzz(15);eatAnim=4;
   tick=Math.max(60,150-score*3);$('lvl').textContent='Speed '+(1+Math.floor((150-tick)/15));
-  if(snake.length===N*N){draw();state='over';show('You win!','The board is full');return}
+  if(snake.length===N*N){draw();state='over';show('Shabash!','You filled the whole desert.');return}
   placeFood();
  }else snake.pop();
  draw();
 }
 function loop(){if(state!=='running')return;step();if(state==='running')timer=setTimeout(loop,tick)}
 
-function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);ctx.fill()}
+function circle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function drawSand(s){
+ ctx.fillStyle=C.sand;ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.strokeStyle=C.dune;ctx.lineWidth=s*.08;ctx.lineCap='round';
+ for(let r=0;r<N;r+=2){
+  const y0=(r+1)*s;ctx.beginPath();
+  for(let x=0;x<=cv.width;x+=s/2){const y=y0+Math.sin(x/(s*2.2)+r)*s*.28;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  ctx.stroke();
+ }
+ // small cacti at fixed spots for desert feel
+ for(const [cx,cy] of [[2,3],[14,15],[15,2],[3,14]]){
+  const x=cx*s+s/2,y=cy*s+s/2;ctx.fillStyle='#c9a062';ctx.globalAlpha=.55;
+  ctx.fillRect(x-s*.07,y-s*.35,s*.14,s*.7);ctx.fillRect(x-s*.3,y-s*.1,s*.12,s*.3);ctx.fillRect(x+s*.18,y-s*.22,s*.12,s*.3);
+  ctx.fillRect(x-s*.3,y+s*.1,s*.3,s*.1);ctx.fillRect(x,y+s*.0,s*.3,s*.1);ctx.globalAlpha=1;
+ }
+}
+function drawFood(s){
+ const fx=food.x*s+s/2,fy=food.y*s+s/2,p=1+(eatAnim>0?.1:0)+Math.sin(frame*.6)*.04;
+ if(food.kind==='marigold'){
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2;circle(fx+Math.cos(a)*s*.25*p,fy+Math.sin(a)*s*.25*p,s*.17*p,C.marigold)}
+  for(let k=0;k<8;k++){const a=k/8*Math.PI*2+.3;circle(fx+Math.cos(a)*s*.13*p,fy+Math.sin(a)*s*.13*p,s*.12*p,C.petal)}
+  circle(fx,fy,s*.08,'#a2512b');
+ }else{
+  circle(fx,fy+s*.03,s*.38*p,'#b86a12');circle(fx,fy,s*.36*p,C.laddoo);
+  ctx.fillStyle='#ffd27a';for(const [a,b] of [[-.15,-.12],[.12,-.18],[.15,.08],[-.1,.14],[0,-.02],[-.2,.02]])ctx.fillRect(fx+a*s,fy+b*s,s*.06,s*.06);
+  circle(fx-s*.12,fy-s*.14,s*.06,'#fff5');
+ }
+}
+function drawSnake(s,dead){
+ const n=snake.length;
+ ctx.fillStyle=C.blue;
+ for(let i=0;i<n-1;i++){
+  const [x,y]=snake[i],nxt=snake[i+1];
+  if(Math.abs(x-nxt[0])+Math.abs(y-nxt[1])!==1)continue;
+  const w=s*(.66-(i/n)*.2);
+  if(y===nxt[1])ctx.fillRect(Math.min(x,nxt[0])*s+s/2,y*s+s/2-w/2,s,w);else ctx.fillRect(x*s+s/2-w/2,Math.min(y,nxt[1])*s+s/2,w,s);
+ }
+ for(let i=n-1;i>0;i--){
+  const [x,y]=snake[i],cx=x*s+s/2,cy=y*s+s/2,r=s*(.38-(i/n)*.12);
+  circle(cx,cy,r,C.blue);
+  if(i%2){circle(cx,cy,r*.62,C.saffron);circle(cx,cy,r*.34,C.maroon)}
+  else{circle(cx,cy,r*.34,'#c9d4f0');circle(cx-r*.1,cy-r*.1,r*.14,'#fff')}
+ }
+ // hooded cobra head
+ const [hx,hy]=snake[0],[dx,dy]=DIRS[dir],cx=hx*s+s/2,cy=hy*s+s/2;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.atan2(dy,dx));ctx.globalAlpha=dead?.6:1;
+ ctx.fillStyle=C.blue2;ctx.beginPath();ctx.ellipse(-s*.08,0,s*.32,s*.54,0,0,7);ctx.fill();
+ circle(-s*.16,-s*.2,s*.08,C.saffron);circle(-s*.16,s*.2,s*.08,C.saffron);
+ ctx.fillStyle=C.blue;ctx.beginPath();ctx.ellipse(s*.16,0,s*.34,s*.27,0,0,7);ctx.fill();
+ if(!dead&&frame%4<2){ctx.strokeStyle=C.red;ctx.lineWidth=s*.06;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s*.48,0);ctx.lineTo(s*.64,0);ctx.lineTo(s*.74,-s*.08);ctx.moveTo(s*.64,0);ctx.lineTo(s*.74,s*.08);ctx.stroke()}
+ for(const k of[1,-1]){
+  if(dead){ctx.strokeStyle=C.cream;ctx.lineWidth=s*.05;ctx.beginPath();ctx.moveTo(s*.18,k*s*.12-s*.06);ctx.lineTo(s*.3,k*s*.12+s*.06);ctx.moveTo(s*.3,k*s*.12-s*.06);ctx.lineTo(s*.18,k*s*.12+s*.06);ctx.stroke()}
+  else{circle(s*.24,k*s*.12,s*.08,C.saffron);circle(s*.27,k*s*.12,s*.04,'#111')}
+ }
+ ctx.restore();ctx.globalAlpha=1;
+}
 function draw(dead){
  if(!size)return;
- const s=size,css=getComputedStyle(document.documentElement),px=css.getPropertyValue('--px').trim()||'#25330f',gh=css.getPropertyValue('--ghost').trim()||'#b4c47c';
- ctx.clearRect(0,0,cv.width,cv.height);
- ctx.fillStyle=gh;
- for(let y=0;y<N;y++)for(let x=0;x<N;x++)rr(x*s+s*.1,y*s+s*.1,s*.8,s*.8,s*.12);
+ const s=size;ctx.clearRect(0,0,cv.width,cv.height);drawSand(s);
  if(!snake)return;
- if(food){
-  const fx=food[0]*s,fy=food[1]*s,p=eatAnim>0?.05:0;
-  ctx.fillStyle=px;ctx.beginPath();ctx.arc(fx+s/2,fy+s*.58,s*(.36+p),0,7);ctx.fill();
-  ctx.fillRect(fx+s*.47,fy+s*.08,s*.1,s*.2);
-  ctx.beginPath();ctx.ellipse(fx+s*.68,fy+s*.17,s*.16,s*.08,-.5,0,7);ctx.fill();
-  ctx.fillStyle=gh;ctx.beginPath();ctx.arc(fx+s*.38,fy+s*.48,s*.08,0,7);ctx.fill();
- }
+ if(food)drawFood(s);
  if(eatAnim>0)eatAnim--;
- snake.forEach((seg,i)=>{
-  const [x,y]=seg,pad=i===0?.04:.1;
-  ctx.fillStyle=px;ctx.globalAlpha=dead&&i===0?.5:1;
-  rr(x*s+s*pad,y*s+s*pad,s*(1-2*pad),s*(1-2*pad),s*(i===0?.3:.18));
-  const nxt=snake[i+1];
-  if(nxt&&Math.abs(x-nxt[0])+Math.abs(y-nxt[1])===1){if(y===nxt[1])ctx.fillRect(Math.min(x,nxt[0])*s+s*.5,y*s+s*.1,s,s*.8);else ctx.fillRect(x*s+s*.1,Math.min(y,nxt[1])*s+s*.5,s*.8,s)}
- });
- ctx.globalAlpha=1;
- const [hx,hy]=snake[0],[dx,dy]=DIRS[dir],cx=hx*s+s/2,cy=hy*s+s/2;
- const ox=-dy*s*.2,oy=dx*s*.2,fx=dx*s*.12,fy=dy*s*.12;
- for(const k of[1,-1]){
-  ctx.fillStyle='#c4d48a';ctx.beginPath();ctx.arc(cx+ox*k+fx,cy+oy*k+fy,s*.13,0,7);ctx.fill();
-  ctx.fillStyle=px;ctx.beginPath();
-  if(dead){ctx.fillRect(cx+ox*k+fx-s*.09,cy+oy*k+fy-s*.02,s*.18,s*.04)}
-  else{ctx.arc(cx+ox*k+fx*1.6,cy+oy*k+fy*1.6,s*.06,0,7);ctx.fill()}
- }
- if(!dead&&state==='running'&&score%2===1){
-  ctx.strokeStyle=px;ctx.lineWidth=s*.07;ctx.beginPath();
-  ctx.moveTo(cx+dx*s*.45,cy+dy*s*.45);ctx.lineTo(cx+dx*s*.65+dy*s*.1,cy+dy*s*.65+dx*s*.1);ctx.stroke();
- }
+ drawSnake(s,dead);
 }
 
 // controls
 document.querySelectorAll('[data-d]').forEach(b=>{
- b.addEventListener('pointerdown',e=>{e.preventDefault();turn(b.dataset.d);b.classList.add('on');beep(330,.02)});
+ b.addEventListener('pointerdown',e=>{e.preventDefault();turn(b.dataset.d);b.classList.add('on')});
  for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>b.classList.remove('on'));
 });
 $('go').addEventListener('click',()=>state==='running'?pause():start());
@@ -203,13 +244,13 @@ $('mode').addEventListener('click',()=>{
  if(state==='running')return;
  wrap=!wrap;try{localStorage.setItem('snake-mode',wrap?'wrap':'walls')}catch(e){}
  showMode();loadBest();clearTimeout(timer);state='ready';reset();draw();$('go').textContent='Start';
- show(wrap?'Wrap mode':'Walls mode',wrap?'Go off one edge, come back on the other.\nOnly your tail can stop you.':'Hitting a wall ends the game.');beep(520,.05);
+ show(wrap?'Wrap mode':'Walls mode',wrap?'Leave one edge of the desert, come back on the other.\nOnly your own tail can stop you.':'The fort walls are solid: hitting one ends the game.');note(4,.12);
 });
-$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';try{localStorage.setItem('snake-sound',sound?'on':'off')}catch(e){}beep(660,.05)});
-let sx=0,sy=0,swiped=false;
-document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;swiped=false},{passive:true});
+$('snd').addEventListener('click',()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';try{localStorage.setItem('snake-sound',sound?'on':'off')}catch(e){}note(4,.12)});
+let sx=0,sy=0;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
 document.addEventListener('touchmove',e=>{
- e.preventDefault();if(swiped)return;
+ e.preventDefault();
  const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
  if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
  turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'));
